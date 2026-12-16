@@ -147,10 +147,27 @@
     const b = e.target.closest('[data-cat]');
     if (b) setCat(b.dataset.cat);
   });
+  /* evita que el navegador desplace la página al enfocar un filtro fuera de la vista */
+  filters.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-cat]');
+    if (b) { e.preventDefault(); b.focus({ preventScroll: true }); }
+  });
+  const edge = () => filters.classList.toggle('at-end', filters.scrollLeft + filters.clientWidth >= filters.scrollWidth - 4);
+  filters.addEventListener('scroll', edge, { passive: true });
+  addEventListener('resize', edge);
+  edge();
 
   function setCat(c) {
     current = c;
-    filters.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-selected', b.dataset.cat === c));
+    filters.querySelectorAll('[data-cat]').forEach(b => {
+      const on = b.dataset.cat === c;
+      b.setAttribute('aria-selected', on);
+      /* desliza solo la fila de filtros (no la página) para centrar el elegido */
+      if (on && filters.scrollWidth > filters.clientWidth) {
+        const left = b.offsetLeft - (filters.clientWidth - b.offsetWidth) / 2;
+        filters.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    });
     renderGrid();
   }
 
@@ -243,6 +260,7 @@
         <div data-ctl="${id}">${control(id)}</div></li>`;
     }).join('');
     drawer.querySelector('[data-empty]').hidden = count > 0;
+    drawer.querySelector('[data-lines]').hidden = count === 0;
     drawer.querySelector('[data-foot]').hidden = count === 0;
     const cost = SHIPPING[ship].cost;
     const total = sub + cost;
@@ -283,7 +301,15 @@
   document.querySelectorAll('[data-cart-open]').forEach(b => b.addEventListener('click', openCart));
   drawer.querySelectorAll('[data-cart-close]').forEach(b => b.addEventListener('click', closeCart));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeCart(); });
-  drawer.querySelector('[data-clear]').addEventListener('click', () => { order = {}; save(); renderCart(); syncCards(); });
+  drawer.querySelector('[data-clear]').addEventListener('click', () => {
+    order = {}; save(); renderCart(); syncCards();
+    drawer.querySelector('[data-keep-shopping]').focus();
+  });
+  drawer.querySelector('[data-keep-shopping]').addEventListener('click', () => {
+    lastFocus = null;
+    closeCart();
+    document.getElementById('dulces').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   /* ---------- menú móvil ---------- */
   const burger = document.querySelector('[data-burger]');

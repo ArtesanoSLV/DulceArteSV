@@ -231,7 +231,11 @@
       <button type="button" class="drawer__x" data-cart-close aria-label="Cerrar"><svg width="22" height="22"><use href="#i-x"/></svg></button>
     </div>
     <ul class="drawer__lines" data-lines></ul>
-    <p class="drawer__empty" data-empty>Aún no agregas dulces. ¡Elige tus favoritos!</p>
+    <div class="drawer__empty" data-empty>
+      <span class="drawer__empty-icon" aria-hidden="true"><svg width="34" height="34"><use href="#i-bag"/></svg></span>
+      <p><b>Tu pedido está vacío</b>Elige tus dulces favoritos y agrégalos aquí.</p>
+      <button type="button" class="btn btn--pink" data-keep-shopping>Seguir comprando <svg width="16" height="16"><use href="#i-candy"/></svg></button>
+    </div>
     <div class="drawer__foot" data-foot>
       <fieldset class="ship" data-ship>
         <legend>Forma de entrega</legend>
