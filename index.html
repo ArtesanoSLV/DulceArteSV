@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulce Arte · Dulces artesanales de El Salvador</title>
+<meta name="description" content="Dulce Arte: dulces típicos artesanales de El Salvador, hechos a mano. Coquitos, espumillas, mostacilla, pepitoria, maní garrapiñado y combos. Envíos a todo El Salvador, pagas al recibir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-candy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8.5 8.5a5 5 0 1 1 7 7 5 5 0 0 1-7-7Zm0 0L5 5 3 8l2.5 1.5M15.5 15.5 19 19l2-3-2.5-1.5M9.5 14.5l5-5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM6 10v4M18 10v4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<a class="skip" href="#dulces">Saltar a los dulces</a>
+
+<!-- CABECERA -->
+<header class="top">
+  <div class="top__in wrap">
+    <a class="logo" href="#inicio" aria-label="Dulce Arte, inicio">
+      <span class="logo__name">Dulce Arte</span>
+      <span class="logo__tag">Dulces artesanales</span>
+    </a>
+    <nav class="nav" aria-label="Principal" data-nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#dulces">Dulces</a>
+      <a href="#dulces" data-jump="Combos">Combos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#envios">Envíos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="top__actions">
+      <button class="cart-btn" type="button" data-cart-open aria-label="Ver tu pedido">
+        <svg width="22" height="22"><use href="#i-bag"/></svg>
+        <span class="cart-btn__count" data-count hidden>0</span>
+      </button>
+      <a class="btn btn--pink top__cta" href="#dulces">Pide ahora</a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+  <div class="hero__in wrap">
+    <div class="hero__text">
+      <p class="script">Sabores de siempre,</p>
+      <h1 class="hero__title">Hechos a mano<br><em>para ti!</em></h1>
+      <p class="hero__lead">Dulces típicos artesanales de El Salvador, hechos con ingredientes seleccionados, recetas propias y mucho cariño.</p>
+      <div class="hero__btns">
+        <a class="btn btn--pink" href="#dulces">Ver los dulces <svg width="16" height="16"><use href="#i-candy"/></svg></a>
+        <a class="btn btn--ghost" href="#dulces" data-jump="Combos">Ver combos</a>
+      </div>
+      <ul class="chips">
+        <li><svg width="22" height="22"><use href="#i-truck"/></svg><span>Envíos a todo<br>El Salvador</span></li>
+        <li><svg width="22" height="22"><use href="#i-store"/></svg><span>Recoge gratis en<br>Quezaltepeque</span></li>
+        <li><svg width="22" height="22"><use href="#i-cash"/></svg><span>Pide ahora<br>y paga al recibir</span></li>
+      </ul>
+    </div>
+    <div class="hero__art">
+      <div class="hero__blob"></div>
+      <img src="assets/dulces/acerca.webp" width="900" height="900" alt="La mascota de Dulce Arte, un caramelo de rayas de colores con moño, en un paisaje de algodones de azúcar">
+    </div>
+  </div>
+  <svg class="wave wave--hero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 40 240 60 380 40S640 0 800 20s300 80 440 70 160-40 200-50v140H0z"/></svg>
+</section>
+
+<!-- DULCES -->
+<section class="sec" id="dulces" aria-labelledby="dulces-h">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="script">Prueba la tradición</p>
+        <h2 id="dulces-h" class="title">Todos los dulces <svg width="26" height="26"><use href="#i-candy"/></svg></h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filtrar por categoría" data-filters></div>
+    </div>
+    <div class="grid" data-grid aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- HISTORIA + OFERTA -->
+<section class="sec sec--split" id="nosotros">
+  <div class="wrap split">
+    <div class="story">
+      <div class="story__text">
+        <p class="script">Nuestra historia</p>
+        <h2 class="title">Hechos con cariño,<br><em>con sabor a tradición</em></h2>
+        <p>Dulce Arte nació de la pasión por los sabores tradicionales y de las ganas de convertirlos en experiencias únicas. Cada dulce se hace a mano, con ingredientes seleccionados y recetas propias.</p>
+        <p>Queremos que nuestros dulces no solo deleiten el paladar: que también transmitan tradición, dedicación y cariño.</p>
+        <a class="btn btn--pink" href="https://wa.me/50376805905" target="_blank" rel="noopener">Escríbenos <svg width="16" height="16"><use href="#i-wa"/></svg></a>
+        <p class="small">Una marca respaldada por Dulcería El Artesano</p>
+      </div>
+      <div class="story__pic">
+        <img src="assets/dulces/portada.webp" width="1200" height="1200" loading="lazy" alt="La mascota de Dulce Arte en una cocina de madera, con bolsas de caramelos de Dulce Arte sobre la mesa">
+      </div>
+    </div>
+    <aside class="offer" aria-labelledby="offer-h">
+      <div class="offer__text">
+        <p class="script">Oferta de temporada</p>
+        <h2 id="offer-h" class="offer__title">Compra 2<br><em>llévate 3</em></h2>
+        <p>Hasta 10% menos en nuestros combos.</p>
+        <button class="btn btn--pink" type="button" data-add="compra2lleva3">Agregar · $14.00</button>
+      </div>
+      <img src="assets/dulces/compra2lleva3.webp" width="700" height="700" loading="lazy" alt="Promoción Compra 2 llévate 3 de Dulce Arte">
+    </aside>
+  </div>
+</section>
+
+<!-- CÓMO PEDIR -->
+<section class="sec" id="como" aria-labelledby="como-h">
+  <div class="wrap">
+    <p class="script">Fácil y rápido</p>
+    <h2 id="como-h" class="title">Cómo hacer tu pedido</h2>
+    <ol class="steps">
+      <li><b>01</b><h3>Elige tus dulces</h3><p>Agrega a tu pedido los dulces y combos que quieras.</p></li>
+      <li><b>02</b><h3>Envíalo por WhatsApp</h3><p>Elige entrega gratis en Quezaltepeque o envío a domicilio ($3.75) y te confirmamos el mismo día.</p></li>
+      <li><b>03</b><h3>Recibe y paga</h3><p>Te llega a tu dirección con Xpress El Salvador desde 1 día hábil, o lo recoges gratis en Quezaltepeque. Pagas al recibir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ENVÍOS Y MAYOREO -->
+<section class="sec sec--tint" id="envios" aria-labelledby="envios-h">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="script">Preguntas frecuentes</p>
+      <h2 id="envios-h" class="title">Envíos y devoluciones</h2>
+      <div class="faq">
+        <details open>
+          <summary>¿Hacen envíos a todo El Salvador?</summary>
+          <p>Sí. Enviamos a domicilio a todo el país con Xpress El Salvador. También puedes recoger tu pedido gratis en Quezaltepeque.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda mi pedido?</summary>
+          <p>Procesamos el pedido cuando queda confirmado. La entrega toma al menos un día hábil desde que lo aceptamos, y puede variar según tu ubicación y la disponibilidad del servicio.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta el envío?</summary>
+          <p>El envío a domicilio con Xpress El Salvador cuesta $3.75. La entrega en Quezaltepeque es gratis. Eliges la opción al hacer tu pedido y se suma al total.</p>
+        </details>
+        <details>
+          <summary>¿Qué datos necesitan para la entrega?</summary>
+          <p>Tu nombre completo, un teléfono activo y la dirección exacta y detallada. Si los datos están incompletos o son incorrectos, la entrega puede retrasarse, costar más o no realizarse.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pago?</summary>
+          <p>Pide ahora y paga al recibir. También aceptamos los métodos de pago de Banco Agrícola.</p>
+        </details>
+        <details>
+          <summary>¿Aceptan cambios o devoluciones?</summary>
+          <p>Como son alimentos artesanales, no aceptamos cambios ni devoluciones después de la entrega. Si tu producto llegó equivocado, dañado o en mal estado, escríbenos en las 24 horas siguientes con fotos: lo reponemos, lo reenviamos o te devolvemos el dinero, total o parcialmente. No aplica si cambiaste de opinión, si el producto se abrió o consumió, ni si los datos de entrega eran incorrectos.</p>
+        </details>
+      </div>
+    </div>
+
+    <form class="whole" id="mayoreo" data-whole aria-labelledby="mayoreo-h">
+      <p class="script">Comprar para invertir</p>
+      <h2 id="mayoreo-h" class="title title--sm">Precios especiales al mayoreo</h2>
+      <p>Para tiendas, eventos y reventa. Cuéntanos qué necesitas y te mandamos una cotización por WhatsApp.</p>
+      <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Teléfono<input name="contacto" type="tel" autocomplete="tel" required></label>
+      <label>Qué dulces y cuántos<textarea name="idea" rows="3" placeholder="Ej.: 20 bolsas de maní garrapiñado y 10 de pepitoria"></textarea></label>
+      <button class="btn btn--pink" type="submit">Pedir cotización <svg width="16" height="16"><use href="#i-wa"/></svg></button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- PIE -->
+<footer class="foot" id="contacto">
+  <svg class="wave wave--foot" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c110-40 230-50 360-30s250 60 400 50 260-60 420-60 210 30 260 40v130H0z"/></svg>
+  <div class="foot__in wrap">
+    <div class="foot__brand">
+      <span class="logo__name">Dulce Arte</span>
+      <p>Dulces artesanales hechos a mano, con el sabor de la tradición salvadoreña.</p>
+      <p class="social">
+        <a href="https://www.facebook.com/profile.php?id=61585111688785" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/tiendadulceartesv/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@dulce.artesv" target="_blank" rel="noopener">TikTok</a>
+      </p>
+    </div>
+    <div>
+      <h3>Tienda</h3>
+      <ul>
+        <li><a href="#dulces">Todos los dulces</a></li>
+        <li><a href="#dulces" data-jump="Combos">Combos</a></li>
+        <li><a href="#nosotros">Ofertas</a></li>
+        <li><a href="#mayoreo">Mayoreo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ayuda</h3>
+      <ul>
+        <li><a href="#como">Cómo pedir</a></li>
+        <li><a href="#envios">Envíos y devoluciones</a></li>
+        <li><a href="#envios">Métodos de pago</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href="https://wa.me/50376805905" target="_blank" rel="noopener">+503 7680-5905</a></li>
+        <li>Colonia San Joaquín,<br>Quezaltepeque, La Libertad</li>
+        <li>Lun a vie: 7:00 – 22:00<br>Sáb y dom: desde las 8:00</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot__copy wrap">© 2026 Dulce Arte · Una marca respaldada por Dulcería El Artesano · Todos los derechos reservados</p>
+</footer>
+
+<!-- PEDIDO -->
+<div class="drawer" data-drawer hidden>
+  <div class="drawer__bg" data-cart-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-h">
+    <div class="drawer__head">
+      <h2 id="drawer-h">Tu pedido</h2>
+      <button type="button" class="drawer__x" data-cart-close aria-label="Cerrar"><svg width="22" height="22"><use href="#i-x"/></svg></button>
+    </div>
+    <ul class="drawer__lines" data-lines></ul>
+    <p class="drawer__empty" data-empty>Aún no agregas dulces. ¡Elige tus favoritos!</p>
+    <div class="drawer__foot" data-foot>
+      <fieldset class="ship" data-ship>
+        <legend>Forma de entrega</legend>
+        <label class="ship__opt">
+          <input type="radio" name="entrega" value="retiro">
+          <span class="ship__txt"><b>Entrega en Quezaltepeque</b><small>En punto acordado</small></span>
+          <span class="ship__price">Gratis</span>
+        </label>
+        <label class="ship__opt">
+          <input type="radio" name="entrega" value="domicilio">
+          <span class="ship__txt"><b>Envío a domicilio</b><small>Por Xpress El Salvador, a todo el país</small></span>
+          <span class="ship__price">$3.75</span>
+        </label>
+      </fieldset>
+      <div class="drawer__sums">
+        <p><span>Subtotal</span><span data-subtotal>$0.00</span></p>
+        <p><span>Envío</span><span data-shipcost>Gratis</span></p>
+        <p class="drawer__sum"><span>Total</span><b data-total>$0.00</b></p>
+      </div>
+      <p class="drawer__note">Pagas al recibir. Te confirmamos el pedido por WhatsApp.</p>
+      <a class="btn btn--pink btn--block" data-send href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp <svg width="18" height="18"><use href="#i-wa"/></svg></a>
+      <button type="button" class="drawer__clear" data-clear>Vaciar pedido</button>
+    </div>
+  </aside>
+</div>
+
+<button class="bar" type="button" data-bar data-cart-open hidden>
+  <span class="bar__icon"><svg width="20" height="20"><use href="#i-bag"/></svg><b data-bar-count>0</b></span>
+  <span>Ver mi pedido</span>
+  <b class="bar__total" data-bar-total>$0.00</b>
+</button>
+
+<a class="fab" href="https://wa.me/50376805905" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="28" height="28"><use href="#i-wa"/></svg></a>
+
+<script src="app.js"></script>
+</body>
+</html>
