@@ -234,6 +234,27 @@ button, input, textarea { font: inherit; color: inherit; }
 .ship__txt b { display: block; font-size: .9rem; color: var(--choco); line-height: 1.25; }
 .ship__txt small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.3; margin-top: 2px; }
 .ship__price { font: 700 1rem/1 var(--display); color: var(--pink-dark); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.promo { display: grid; gap: 6px; }
+.promo__form { display: flex; gap: 8px; }
+.promo__form input {
+  flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 1.5px dashed var(--pink-mid); border-radius: 12px;
+  background: var(--cream); font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--choco);
+}
+.promo__form input::placeholder { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.promo__form input:focus { outline: none; border-style: solid; border-color: var(--pink); }
+.promo__form .btn { min-height: 46px; padding: 0 18px; }
+.promo__applied {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 12px; background: var(--pink-soft); color: var(--pink-dark); font-size: .88rem;
+}
+.promo__applied b { letter-spacing: .06em; }
+.promo__applied button { border: 0; background: none; color: var(--pink-dark); font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px; }
+.promo__msg { font-size: .8rem; min-height: 0; }
+.promo__msg:empty { display: none; }
+.promo__msg.is-ok { color: #2f8a4b; }
+.promo__msg.is-err { color: #c0392b; }
+.drawer__disc { color: #2f8a4b; font-weight: 700; }
 .drawer__sums { display: grid; gap: 4px; font-size: .9rem; }
 .drawer__sums p { display: flex; justify-content: space-between; }
 .drawer__sum { display: flex; justify-content: space-between; align-items: baseline; color: var(--choco); margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--line); }

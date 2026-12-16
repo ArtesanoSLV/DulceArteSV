@@ -250,9 +250,22 @@
           <span class="ship__price">$3.75</span>
         </label>
       </fieldset>
+      <div class="promo" data-promo>
+        <form class="promo__form" data-promo-form novalidate>
+          <label class="sr-only" for="promo-code">Código de promoción</label>
+          <input id="promo-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código de promoción" maxlength="20">
+          <button type="submit" class="btn btn--ghost">Aplicar</button>
+        </form>
+        <div class="promo__applied" data-promo-applied hidden>
+          <span><b data-promo-name></b> aplicado · <span data-promo-pct></span>% de descuento</span>
+          <button type="button" data-promo-remove>Quitar</button>
+        </div>
+        <p class="promo__msg" data-promo-msg role="status" aria-live="polite"></p>
+      </div>
       <div class="drawer__sums">
         <p><span>Subtotal</span><span data-subtotal>$0.00</span></p>
         <p><span>Envío</span><span data-shipcost>Gratis</span></p>
+        <p class="drawer__disc" data-disc-row hidden><span data-disc-label>Descuento</span><span data-disc>−$0.00</span></p>
         <p class="drawer__sum"><span>Total</span><b data-total>$0.00</b></p>
       </div>
       <p class="drawer__note">Pagas al recibir. Te confirmamos el pedido por WhatsApp.</p>

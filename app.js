@@ -5,6 +5,11 @@
   const WHATSAPP = '50376805905';
   const KEY = 'dulcearte-pedido-v2';
   const SHIP_KEY = 'dulcearte-entrega';
+  const PROMO_KEY = 'dulcearte-promo';
+  /* Códigos de promoción: CÓDIGO → % de descuento sobre el total (productos + envío).
+     Para agregar otro: { ARTE10: 10, NAVIDAD15: 15 }.
+     Ojo: estos códigos se pueden ver en el código fuente; el pedido se confirma por WhatsApp. */
+  const PROMOS = { ARTE10: 10 };
   const SHIPPING = {
     retiro:    { label: 'Entrega en Quezaltepeque', cost: 0 },
     domicilio: { label: 'Envío a domicilio por Xpress El Salvador', cost: 3.75 },
@@ -231,6 +236,34 @@
 
   let ship = 'retiro';
   try { if (SHIPPING[localStorage.getItem(SHIP_KEY)]) ship = localStorage.getItem(SHIP_KEY); } catch {}
+  /* código de promoción */
+  let promo = null;
+  try { const p = localStorage.getItem(PROMO_KEY); if (PROMOS[p]) promo = p; } catch {}
+  const promoForm = drawer.querySelector('[data-promo-form]');
+  const promoInput = promoForm.querySelector('input');
+  const promoMsg = drawer.querySelector('[data-promo-msg]');
+  const setPromoMsg = (text, ok) => { promoMsg.textContent = text; promoMsg.classList.toggle('is-ok', !!ok); promoMsg.classList.toggle('is-err', !ok && !!text); };
+  promoForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const code = promoInput.value.trim().toUpperCase().replace(/\s+/g, '');
+    if (!code) { setPromoMsg('Escribe un código.'); promoInput.focus(); return; }
+    if (!PROMOS[code]) { setPromoMsg('Ese código no es válido.'); promoInput.select(); return; }
+    promo = code;
+    try { localStorage.setItem(PROMO_KEY, promo); } catch {}
+    promoInput.value = '';
+    setPromoMsg(`¡Listo! Se aplicó ${PROMOS[code]}% de descuento.`, true);
+    renderCart();
+    drawer.querySelector('[data-promo-remove]').focus();
+  });
+  drawer.querySelector('[data-promo-remove]').addEventListener('click', () => {
+    promo = null;
+    try { localStorage.removeItem(PROMO_KEY); } catch {}
+    setPromoMsg('');
+    renderCart();
+    promoInput.focus();
+  });
+  promoInput.addEventListener('input', () => { if (promoMsg.classList.contains('is-err')) setPromoMsg(''); });
+
   const shipRadios = [...drawer.querySelectorAll('input[name="entrega"]')];
   shipRadios.forEach(r => {
     r.checked = r.value === ship;
@@ -263,9 +296,21 @@
     drawer.querySelector('[data-lines]').hidden = count === 0;
     drawer.querySelector('[data-foot]').hidden = count === 0;
     const cost = SHIPPING[ship].cost;
-    const total = sub + cost;
+    const gross = sub + cost;
+    const pct = promo ? PROMOS[promo] : 0;
+    const disc = Math.round(gross * pct) / 100;          // redondeado a centavos
+    const total = Math.round((gross - disc) * 100) / 100;
     drawer.querySelector('[data-subtotal]').textContent = money(sub);
     drawer.querySelector('[data-shipcost]').textContent = cost ? money(cost) : 'Gratis';
+    drawer.querySelector('[data-disc-row]').hidden = !promo;
+    drawer.querySelector('[data-disc-label]').textContent = promo ? `Descuento ${promo} (${pct}%)` : 'Descuento';
+    drawer.querySelector('[data-disc]').textContent = '−' + money(disc);
+    drawer.querySelector('[data-promo-applied]').hidden = !promo;
+    promoForm.hidden = !!promo;
+    if (promo) {
+      drawer.querySelector('[data-promo-name]').textContent = promo;
+      drawer.querySelector('[data-promo-pct]').textContent = pct;
+    }
     drawer.querySelector('[data-total]').textContent = money(total);
     bar.querySelector('[data-bar-total]').textContent = money(total);
 
@@ -274,6 +319,7 @@
       ...lines.map(([id, q]) => `${q} × ${byId[id].name} — ${money(q * byId[id].price)}`), '',
       `Subtotal: ${money(sub)}`,
       `Entrega: ${SHIPPING[ship].label} — ${cost ? money(cost) : 'Gratis'}`,
+      ...(promo ? [`Código de descuento aplicado: ${promo} (${pct}%) — −${money(disc)}`] : []),
       `Total: ${money(total)}`, '',
       'Nombre completo:', 'Teléfono:',
       ...(ship === 'domicilio' ? ['Dirección exacta (colonia, calle, número, municipio, departamento):', 'Punto de referencia:'] : [])
