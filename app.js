@@ -460,12 +460,12 @@
 
   /* ---------- portada: vitrina de dulces que cambia de color ---------- */
   const FEATURED = [
-    { id: 'huevitos-mani',   bg: '#fbcfe0', accent: '#c93c78' },
-    { id: 'platanito-chile', bg: '#ffe08a', accent: '#b35c00' },
-    { id: 'menta',           bg: '#c6ebd1', accent: '#1d7f45' },
-    { id: 'miel',            bg: '#ffcfa6', accent: '#c4500d' },
-    { id: 'mostacilla-fina', bg: '#d7dcff', accent: '#4650c2' },
-    { id: 'maranon',         bg: '#f2dfbd', accent: '#8f5a1a' },
+    { id: 'huevitos-mani',   word: 'Huevitos',   bg: '#fbcfe0', accent: '#c93c78' },
+    { id: 'platanito-chile', word: 'Platanito',  bg: '#ffe08a', accent: '#b35c00' },
+    { id: 'menta',           word: 'Menta',      bg: '#c6ebd1', accent: '#1d7f45' },
+    { id: 'miel',            word: 'Miel',       bg: '#ffcfa6', accent: '#c4500d' },
+    { id: 'mostacilla-fina', word: 'Mostacilla', bg: '#d7dcff', accent: '#4650c2' },
+    { id: 'maranon',         word: 'Marañón',    bg: '#f2dfbd', accent: '#8f5a1a' },
   ].filter(f => byId[f.id]);
   const show = document.querySelector('[data-show]');
   if (show && FEATURED.length) {
@@ -497,10 +497,9 @@
       });
       dotBtns.forEach((d, j) => d.setAttribute('aria-current', j === cur ? 'true' : 'false'));
       const word = show.querySelector('[data-show-word]');
-      word.textContent = p.name.split(' ')[0];
+      word.textContent = f.word || p.name.split(' ')[0];
       word.classList.remove('is-in'); void word.offsetWidth; word.classList.add('is-in');
       show.querySelector('[data-show-name]').textContent = p.name;
-      show.querySelector('[data-show-price]').innerHTML = money(p.price) + (p.was ? ` <s>${money(p.was)}</s>` : '');
     }
     function next() { go(cur + 1); }
     function prev() { go(cur - 1); }
