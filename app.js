@@ -458,6 +458,88 @@
     sendWhatsApp(body);
   });
 
+  /* ---------- portada: vitrina de dulces que cambia de color ---------- */
+  const FEATURED = [
+    { id: 'huevitos-mani',   bg: '#fbcfe0', accent: '#c93c78' },
+    { id: 'platanito-chile', bg: '#ffe08a', accent: '#b35c00' },
+    { id: 'menta',           bg: '#c6ebd1', accent: '#1d7f45' },
+    { id: 'miel',            bg: '#ffcfa6', accent: '#c4500d' },
+    { id: 'mostacilla-fina', bg: '#d7dcff', accent: '#4650c2' },
+    { id: 'maranon',         bg: '#f2dfbd', accent: '#8f5a1a' },
+  ].filter(f => byId[f.id]);
+  const show = document.querySelector('[data-show]');
+  if (show && FEATURED.length) {
+    const hero = document.querySelector('.hero');
+    const stage = show.querySelector('[data-show-stage]');
+    const dots = show.querySelector('[data-show-dots]');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let cur = 0, timer = 0, paused = false;
+
+    stage.innerHTML = FEATURED.map((f, i) => {
+      const p = byId[f.id];
+      return `<figure class="show__slide" data-i="${i}" aria-hidden="true">
+        <img src="${IMG + (p.img || p.id)}.webp" width="700" height="700" alt="${esc(p.name)}" ${i ? 'loading="lazy"' : ''}>
+      </figure>`;
+    }).join('');
+    dots.innerHTML = FEATURED.map((f, i) =>
+      `<button type="button" data-dot="${i}" aria-label="Ver ${esc(byId[f.id].name)}"></button>`).join('');
+    const slides = [...stage.children], dotBtns = [...dots.children];
+
+    function go(i) {
+      cur = (i + FEATURED.length) % FEATURED.length;
+      const f = FEATURED[cur], p = byId[f.id];
+      hero.style.setProperty('--hero-bg', f.bg);
+      hero.style.setProperty('--hero-accent', f.accent);
+      slides.forEach((s, j) => {
+        s.classList.toggle('is-on', j === cur);
+        s.classList.toggle('is-prev', j === (cur - 1 + FEATURED.length) % FEATURED.length);
+        s.setAttribute('aria-hidden', j !== cur);
+      });
+      dotBtns.forEach((d, j) => d.setAttribute('aria-current', j === cur ? 'true' : 'false'));
+      const word = show.querySelector('[data-show-word]');
+      word.textContent = p.name.split(' ')[0];
+      word.classList.remove('is-in'); void word.offsetWidth; word.classList.add('is-in');
+      show.querySelector('[data-show-name]').textContent = p.name;
+      show.querySelector('[data-show-price]').innerHTML = money(p.price) + (p.was ? ` <s>${money(p.was)}</s>` : '');
+    }
+    function next() { go(cur + 1); }
+    function prev() { go(cur - 1); }
+    function play() {
+      clearInterval(timer);
+      if (!paused && !reduceMotion.matches && !document.hidden) timer = setInterval(next, 3800);
+    }
+    const restart = () => { clearInterval(timer); play(); };
+
+    show.querySelector('[data-show-next]').addEventListener('click', () => { next(); restart(); });
+    show.querySelector('[data-show-prev]').addEventListener('click', () => { prev(); restart(); });
+    dots.addEventListener('click', e => { const d = e.target.closest('[data-dot]'); if (d) { go(+d.dataset.dot); restart(); } });
+    show.querySelector('[data-show-view]').addEventListener('click', () => openProduct(FEATURED[cur].id));
+    show.querySelector('[data-show-add]').addEventListener('click', () => { add(FEATURED[cur].id); openCart(); });
+    let swiped = false;
+    stage.addEventListener('click', () => { if (swiped) { swiped = false; return; } openProduct(FEATURED[cur].id); });
+
+    /* pausa al pasar el cursor o al usar el teclado dentro de la vitrina */
+    show.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+    show.addEventListener('mouseleave', () => { paused = false; play(); });
+    show.addEventListener('focusin', () => { paused = true; clearInterval(timer); });
+    show.addEventListener('focusout', e => { if (!show.contains(e.relatedTarget)) { paused = false; play(); } });
+    document.addEventListener('visibilitychange', play);
+    reduceMotion.addEventListener('change', play);
+
+    /* deslizar con el dedo (o arrastrar con el mouse) */
+    let x0 = null;
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
+    stage.addEventListener('pointercancel', () => { x0 = null; });
+    stage.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { swiped = true; dx < 0 ? next() : prev(); restart(); }
+    });
+
+    go(0);
+    play();
+  }
+
   renderGrid();
   renderCart();
 

@@ -69,9 +69,26 @@
         <li><svg width="22" height="22"><use href="#i-cash"/></svg><span>Pide ahora<br>y paga al recibir</span></li>
       </ul>
     </div>
-    <div class="hero__art">
-      <div class="hero__blob"></div>
-      <img src="assets/dulces/portada-navidad.jpg" width="900" height="900" alt="La mascota de Dulce Arte vestida de Santa Claus, saludando en un paisaje nevado con árboles de Navidad iluminados">
+    <div class="hero__art show" data-show role="region" aria-roledescription="carrusel" aria-label="Dulces destacados">
+      <p class="show__word" data-show-word aria-hidden="true"></p>
+      <div class="show__stage" data-show-stage aria-live="polite"></div>
+      <div class="show__tag">
+        <p class="show__name" data-show-name></p>
+        <p class="show__price" data-show-price></p>
+        <div class="show__btns">
+          <button type="button" class="btn btn--light" data-show-view>Ver detalle</button>
+          <button type="button" class="btn btn--pink" data-show-add>Agregar</button>
+        </div>
+      </div>
+      <div class="show__nav">
+        <button type="button" class="show__arrow" data-show-prev aria-label="Dulce anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="show__dots" data-show-dots></div>
+        <button type="button" class="show__arrow" data-show-next aria-label="Dulce siguiente">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
   </div>
   <svg class="wave wave--hero" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 40 240 60 380 40S640 0 800 20s300 80 440 70 160-40 200-50v140H0z"/></svg>
