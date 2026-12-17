@@ -188,7 +188,9 @@
     const list = PRODUCTS.filter(p => inCat(p, current));
     grid.innerHTML = list.map((p, i) => `
       <article class="card" style="--tint:${TINTS[i % TINTS.length]};--d:${Math.min(i, 10) * 40}ms">
-        <div class="card__pic">${pic(p)}${p.badge ? `<span class="card__badge">${p.badge}</span>` : ''}</div>
+        <div class="card__pic" data-peek="${p.id}">${pic(p)}${p.badge ? `<span class="card__badge">${p.badge}</span>` : ''}
+          <span class="card__veil"><button type="button" class="card__view" data-view="${p.id}" aria-label="Ver detalle: ${esc(p.name)}">Ver detalle</button></span>
+        </div>
         <div class="card__body">
           <h3 class="card__name">${esc(p.name)}</h3>
           <p class="card__cat">${p.cat}</p>
@@ -207,7 +209,79 @@
       el.innerHTML = control(el.dataset.ctl);
       if (had) el.querySelector('[data-plus]')?.focus();
     });
+    if (pdId) pd.querySelector('[data-pd-cart]').hidden = !order[pdId];
   }
+
+  /* ---------- detalle de producto ---------- */
+  const pd = document.querySelector('[data-pd]');
+  let pdId = null, pdReturn = null, cartAfterClose = false;
+  const productHash = id => '#producto-' + id;
+
+  function clearPeek() { document.querySelectorAll('.card.is-peek').forEach(c => c.classList.remove('is-peek')); }
+
+  function openProduct(id, push = true) {
+    const p = byId[id];
+    if (!p) return;
+    pdId = id;
+    pdReturn = document.querySelector(`[data-view="${id}"]`);
+    pd.querySelector('[data-pd-pic]').innerHTML = pic(p).replace(' loading="lazy"', '');
+    const badge = pd.querySelector('[data-pd-badge]');
+    badge.textContent = p.badge || '';
+    badge.hidden = !p.badge;
+    pd.querySelector('[data-pd-name]').textContent = p.name;
+    pd.querySelector('[data-pd-cat]').textContent = p.cat;
+    pd.querySelector('[data-pd-price]').innerHTML = money(p.price) + (p.was ? ` <s>${money(p.was)}</s>` : '');
+    pd.querySelector('[data-pd-desc]').textContent = p.desc || '';
+    pd.querySelector('[data-pd-ctl]').innerHTML = `<div data-ctl="${id}">${control(id)}</div>`;
+    pd.querySelector('[data-pd-cart]').hidden = !order[id];
+    pd.hidden = false;
+    pd.querySelector('.pd__panel').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    if (push) history.pushState({ producto: id }, '', productHash(id));
+    pd.querySelector('.pd__back').focus({ preventScroll: true });
+  }
+
+  function hideProduct() {
+    if (pd.hidden) return;
+    pd.hidden = true;
+    pd.querySelector('[data-pd-ctl]').innerHTML = '';   // que syncCards no lo siga tocando
+    pdId = null;
+    document.body.style.overflow = '';
+    clearPeek();
+    pdReturn?.focus({ preventScroll: true });          // vuelve al mismo producto sin mover la página
+    pdReturn = null;
+    if (cartAfterClose) { cartAfterClose = false; openCart(); }
+  }
+
+  /* Regresar: usa el historial para que el botón "atrás" del teléfono haga lo mismo */
+  function closeProduct() {
+    if (history.state && history.state.producto) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); hideProduct(); }
+  }
+
+  addEventListener('popstate', e => {
+    const id = e.state && e.state.producto;
+    if (id && byId[id]) openProduct(id, false);
+    else hideProduct();
+  });
+  pd.querySelectorAll('[data-pd-close]').forEach(b => b.addEventListener('click', closeProduct));
+  pd.querySelector('[data-pd-cart]').addEventListener('click', () => { cartAfterClose = true; closeProduct(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pd.hidden) closeProduct(); });
+
+  /* tocar la foto: primero muestra "Ver detalle"; en computadora el cursor ya lo muestra */
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  document.addEventListener('click', e => {
+    const view = e.target.closest('[data-view]');
+    const picEl = e.target.closest('[data-peek]');
+    if (view) { openProduct(view.dataset.view); return; }
+    if (picEl) {
+      const card = picEl.closest('.card');
+      if (canHover.matches || card.classList.contains('is-peek')) openProduct(picEl.dataset.peek);
+      else { clearPeek(); card.classList.add('is-peek'); }
+      return;
+    }
+    if (!e.target.closest('.pd')) clearPeek();
+  });
 
   document.addEventListener('click', e => {
     const plus = e.target.closest('[data-plus]');
@@ -386,4 +460,10 @@
 
   renderGrid();
   renderCart();
+
+  /* enlace directo a un producto: .../#producto-mani */
+  if (location.hash.startsWith('#producto-')) {
+    const id = location.hash.slice('#producto-'.length);
+    if (byId[id]) { history.replaceState(null, '', location.pathname + location.search); openProduct(id); }
+  }
 })();

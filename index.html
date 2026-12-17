@@ -275,6 +275,34 @@
   </aside>
 </div>
 
+<!-- DETALLE DE PRODUCTO -->
+<div class="pd" data-pd hidden>
+  <div class="pd__bg" data-pd-close></div>
+  <article class="pd__panel" role="dialog" aria-modal="true" aria-labelledby="pd-name">
+    <button type="button" class="pd__back" data-pd-close>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+      Regresar
+    </button>
+    <div class="pd__pic" data-pd-pic></div>
+    <div class="pd__info">
+      <p class="pd__badge" data-pd-badge></p>
+      <h2 id="pd-name" class="pd__name" data-pd-name></h2>
+      <p class="pd__cat" data-pd-cat></p>
+      <p class="pd__price" data-pd-price></p>
+      <p class="pd__desc" data-pd-desc></p>
+      <ul class="pd__perks">
+        <li><svg width="18" height="18"><use href="#i-truck"/></svg>Envío a domicilio $3.75 con Xpress El Salvador</li>
+        <li><svg width="18" height="18"><use href="#i-store"/></svg>Entrega gratis en Quezaltepeque</li>
+        <li><svg width="18" height="18"><use href="#i-cash"/></svg>Pagas al recibir</li>
+      </ul>
+      <div class="pd__actions">
+        <div class="pd__ctl" data-pd-ctl></div>
+        <button type="button" class="btn btn--ghost pd__cart" data-pd-cart hidden>Ver mi pedido</button>
+      </div>
+    </div>
+  </article>
+</div>
+
 <button class="bar" type="button" data-bar data-cart-open hidden>
   <span class="bar__icon"><svg width="20" height="20"><use href="#i-bag"/></svg><b data-bar-count>0</b></span>
   <span>Ver mi pedido</span>
