@@ -460,12 +460,12 @@
 
   /* ---------- portada: vitrina de dulces que cambia de color ---------- */
   const FEATURED = [
-    { id: 'huevitos-mani',   word: 'Huevitos',   bg: '#fbcfe0', accent: '#c93c78' },
-    { id: 'platanito-chile', word: 'Platanito',  bg: '#ffe08a', accent: '#b35c00' },
-    { id: 'menta',           word: 'Menta',      bg: '#c6ebd1', accent: '#1d7f45' },
-    { id: 'miel',            word: 'Miel',       bg: '#ffcfa6', accent: '#c4500d' },
-    { id: 'mostacilla-fina', word: 'Mostacilla', bg: '#d7dcff', accent: '#4650c2' },
-    { id: 'maranon',         word: 'Marañón',    bg: '#f2dfbd', accent: '#8f5a1a' },
+    { id: 'huevitos-mani',   bg: '#fbcfe0', accent: '#c93c78' },
+    { id: 'platanito-chile', bg: '#ffe08a', accent: '#b35c00' },
+    { id: 'menta',           bg: '#c6ebd1', accent: '#1d7f45' },
+    { id: 'miel',            bg: '#ffcfa6', accent: '#c4500d' },
+    { id: 'mostacilla-fina', bg: '#d7dcff', accent: '#4650c2' },
+    { id: 'maranon',         bg: '#f2dfbd', accent: '#8f5a1a' },
   ].filter(f => byId[f.id]);
   const show = document.querySelector('[data-show]');
   if (show && FEATURED.length) {
@@ -497,10 +497,27 @@
       });
       dotBtns.forEach((d, j) => d.setAttribute('aria-current', j === cur ? 'true' : 'false'));
       const word = show.querySelector('[data-show-word]');
-      word.textContent = f.word || p.name.split(' ')[0];
-      word.classList.remove('is-in'); void word.offsetWidth; word.classList.add('is-in');
+      word.textContent = p.name.split(' ')[0];
+      word.classList.remove('is-in');
+      fitWord();
+      void word.offsetWidth; word.classList.add('is-in');
       show.querySelector('[data-show-name]').textContent = p.name;
     }
+    /* el nombre grande: si no cabe a lo ancho se achica lo justo; la imagen se coloca debajo de él */
+    function fitWord() {
+      const word = show.querySelector('[data-show-word]');
+      word.style.fontSize = '';
+      const room = show.clientWidth;                    // ancho visible de la vitrina
+      const r = document.createRange(); r.selectNodeContents(word);
+      const textW = r.getBoundingClientRect().width;    // ancho real del texto
+      if (textW > room && room > 0) {
+        const size = parseFloat(getComputedStyle(word).fontSize);
+        word.style.fontSize = Math.floor(size * room / textW) + 'px';
+      }
+      show.style.setProperty('--word-h', word.offsetHeight + 'px');
+    }
+    addEventListener('resize', fitWord);
+    document.fonts?.ready.then(fitWord);
     function next() { go(cur + 1); }
     function prev() { go(cur - 1); }
     function play() {

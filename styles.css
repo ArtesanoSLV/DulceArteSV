@@ -101,12 +101,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .chips li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255, 255, 255, .78); border-radius: 14px; box-shadow: var(--shadow); font-size: .78rem; line-height: 1.3; color: var(--choco); }
 .chips svg { color: var(--hero-accent, var(--pink)); flex: none; transition: color 900ms ease; }
 /* vitrina de dulces */
-.show { position: relative; display: grid; justify-items: center; align-content: center; gap: 18px; min-height: 560px; container-type: inline-size; }
-/* nombre grande arriba del dulce, completo y sin quedar tapado por la imagen */
+.show { position: relative; display: grid; justify-items: center; align-content: center; gap: 18px; min-height: 560px;
+  padding-top: calc(var(--word-h, 140px) - 8px); }   /* baja la imagen para que el nombre de arriba se vea completo */
 .show__word {
-  position: relative; z-index: 0; width: 100%; margin: 0 0 -6px; text-align: center; pointer-events: none;
-  font: 700 clamp(2.6rem, 15cqw, 7.5rem)/.9 var(--display); text-transform: uppercase; letter-spacing: -.01em;
-  color: rgba(255, 255, 255, .8); text-shadow: 0 2px 14px rgba(58, 31, 29, .08); white-space: nowrap;
+  position: absolute; inset: 0 -40px auto; top: 0; z-index: 0; text-align: center; pointer-events: none;
+  font: 700 clamp(5rem, 3rem + 9vw, 11rem)/.85 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+  color: rgba(255, 255, 255, .55); white-space: nowrap; overflow: hidden; padding-bottom: .1em;
 }
 .show__word.is-in { animation: word 700ms var(--ease) both; }
 @keyframes word { from { opacity: 0; transform: translateY(30px); letter-spacing: .08em; } }
@@ -422,7 +422,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .hero__art { order: -1; width: 100%; margin-inline: auto; }
   .show { min-height: 0; gap: 14px; }
   .show__stage { width: min(280px, 68vw); }
-  .show__word { font-size: clamp(2.4rem, 15cqw, 6rem); margin-bottom: -4px; }
+  .show__word { top: 0; font-size: clamp(4rem, 22vw, 8rem); }
   .show__tag { padding: 12px 16px; }
   .chips { justify-content: center; }
   .wave--hero { height: 60px; }
