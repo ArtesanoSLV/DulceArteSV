@@ -110,7 +110,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .show__word.is-in { animation: word 700ms var(--ease) both; }
 @keyframes word { from { opacity: 0; transform: translateY(30px); letter-spacing: .08em; } }
 .show__stage {
-  position: relative; z-index: 1; width: min(440px, 100%); aspect-ratio: 1; cursor: pointer;
+  position: relative; z-index: 1; width: min(440px, 100%); aspect-ratio: 1; cursor: grab;
   touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none;
 }
 .show__stage::before {
@@ -140,10 +140,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .show__name { font: 700 1.3rem/1.15 var(--display); text-transform: uppercase; color: var(--choco); }
 .show__price { font: 700 1.5rem/1 var(--display); color: var(--hero-accent); transition: color 900ms ease; }
 .show__price s { font: 400 .9rem/1 var(--body); color: var(--muted); }
-.show__btns { display: flex; gap: 8px; margin-top: 8px; }
-.show__btns .btn { min-height: 42px; padding: 0 18px; font-size: .88rem; }
-.btn--light { background: #fff; color: var(--choco); border-color: var(--line); }
-.btn--light:hover { border-color: var(--hero-accent, var(--pink)); color: var(--hero-accent, var(--pink)); }
 .show__nav { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
 .show__arrow {
   width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--choco); cursor: pointer;

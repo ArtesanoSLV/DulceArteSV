@@ -513,10 +513,6 @@
     show.querySelector('[data-show-next]').addEventListener('click', () => { next(); restart(); });
     show.querySelector('[data-show-prev]').addEventListener('click', () => { prev(); restart(); });
     dots.addEventListener('click', e => { const d = e.target.closest('[data-dot]'); if (d) { go(+d.dataset.dot); restart(); } });
-    show.querySelector('[data-show-view]').addEventListener('click', () => openProduct(FEATURED[cur].id));
-    show.querySelector('[data-show-add]').addEventListener('click', () => { add(FEATURED[cur].id); openCart(); });
-    let swiped = false;
-    stage.addEventListener('click', () => { if (swiped) { swiped = false; return; } openProduct(FEATURED[cur].id); });
 
     /* pausa al pasar el cursor o al usar el teclado dentro de la vitrina */
     show.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
@@ -528,12 +524,12 @@
 
     /* deslizar con el dedo (o arrastrar con el mouse) */
     let x0 = null;
-    stage.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
     stage.addEventListener('pointercancel', () => { x0 = null; });
     stage.addEventListener('pointerup', e => {
       if (x0 === null) return;
       const dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { swiped = true; dx < 0 ? next() : prev(); restart(); }
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); restart(); }
     });
 
     go(0);
