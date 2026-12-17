@@ -465,6 +465,7 @@
     { id: 'platanito-chile', word: 'Platanito',   bg: '#ffe08a', accent: '#b35c00' },
     { id: 'menta',           word: 'Menta',       bg: '#c6ebd1', accent: '#1d7f45' },
     { id: 'mostacilla-fina', word: 'Mostacillas', bg: '#d7dcff', accent: '#4650c2' },
+    { id: 'miel',            word: 'Miel',        bg: '#ffcfa6', accent: '#c4500d' },
   ].filter(f => byId[f.id]);
   const show = document.querySelector('[data-show]');
   if (show && FEATURED.length) {
@@ -500,7 +501,7 @@
       word.classList.remove('is-in');
       fitWord();
       void word.offsetWidth; word.classList.add('is-in');
-      show.querySelector('[data-show-name]').textContent = p.name;
+      show.querySelector('[data-show-name]').textContent = (f.word || p.name).toUpperCase();
     }
     /* el nombre grande: si no cabe a lo ancho se achica lo justo; la imagen se coloca debajo de él */
     function fitWord() {
